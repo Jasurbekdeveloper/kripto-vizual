@@ -1,6 +1,6 @@
 <div class="shell" [class.menu-open]="menu()">
   <aside class="nav">
-    <a class="brand" routerLink="/" (click)="menu.set(false)"><span class="logo">⟐</span> Kripto Vizual</a>
+    <a class="brand" routerLink="/" (click)="menu.set(false)"><span class="logo">≡</span> Kripto Vizual</a>
     @for (t of topics; track t.n) {
       <div class="nav-group">
         <div class="nav-topic"><span>{{ t.n }}</span>{{ t.title }}</div>

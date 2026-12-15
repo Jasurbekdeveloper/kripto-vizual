@@ -12,7 +12,16 @@ export type Visual =
   | { kind: 'note'; text: string; tone?: 'info' | 'ok' | 'warn' }
   | { kind: 'flow'; nodes: string[]; active?: number }
   | { kind: 'chars'; rows: { label: string; chars: string[]; hl?: number[] }[] }
-  | { kind: 'plot'; title?: string; p: number; points: [number, number][]; hl?: [number, number][]; line?: [[number, number], [number, number]] };
+  | { kind: 'plot'; title?: string; p: number; points: [number, number][]; hl?: [number, number][]; line?: [[number, number], [number, number]] }
+  /** Ustunli diagramma (gistogramma); ref — kutilgan qiymat chizig'i */
+  | { kind: 'bars'; title?: string; bars: { label: string; value: number; hl?: boolean }[]; ref?: { value: number; label: string }; unit?: string }
+  /** Protokol ketma-ketlik diagrammasi: ishtirokchilar va ular orasidagi xabarlar */
+  | { kind: 'seq'; actors: string[]; rows: SeqRow[] }
+  | { kind: 'code'; lang: string; text: string };
+
+export type SeqRow =
+  | { type: 'msg'; from: number; to: number; label: string; sub?: string; tone?: 'ok' | 'warn' }
+  | { type: 'note'; at: number; text: string; tone?: 'ok' | 'warn' | 'secret' };
 
 export interface GridItem {
   title: string;

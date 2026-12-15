@@ -100,3 +100,22 @@ check('DSA default', out('dsa',{},'Tekshiruv'), 'to‘g‘ri');
   console.log('dsa 2048 qadamlar', res.steps.length);
 }
 console.log('dsa qadamlar', run('dsa', {}).steps.length, run('dsa', {}).output.map((o) => o.label + '=' + o.value).join(' '));
+
+// ---- 11-mavzu: MTI/A0 ----
+check('MTI/A0 p=23', out('mti-a0',{p:'23',g:'5',xa:'6',xb:'15',a:'3',b:'7',m:'4'},'K_A'), '14');
+check('MTI/A0 K_A = K_B', out('mti-a0',{},'K_A'), out('mti-a0',{},'K_B'));
+
+// ---- 12-mavzu: kalitlar bardoshliligi ----
+check('Bit stats n0/n1', out('bit-stats',{},'n₀ / n₁'), '7 / 9');
+check('Bit stats A(1)', out('bit-stats',{},'A(1)'), '12');
+check('Bit stats pairs', out('bit-stats',{},'00 / 01 / 10 / 11'), '1 / 6 / 6 / 2');
+check('Chi2 520/480', out('stat-tests',{},'χ²'), '1.6000');
+check('Z 520/480', out('stat-tests',{},'Z'), '-1.2649');
+check('E(V)', out('stat-tests',{},'E(V)'), '500.20');
+check('Entropiya 10^4', out('key-entropy',{},'H (Shannon)'), '13.2877 bit');
+// NIST SP 800-22 hujjatidagi misollar (π ning 100 biti)
+const PI100 = '1100100100001111110110101010001000100001011010001100001000110100110001001100011001100010100010111000';
+check('NIST frequency π', out('nist-tests',{src:'input',bits:PI100},'Frequency'), '0.109599');
+check('NIST runs π', out('nist-tests',{src:'input',bits:PI100},'Runs'), '0.500798');
+check('NIST ApEn π (m=2)', out('nist-tests',{src:'input',bits:PI100},'ApEn'), '0.235301');
+check('NIST serial (m=3)', out('nist-tests',{src:'input',bits:'0011011101',m:'3',ma:'1'},'Serial p₁'), '0.808792');

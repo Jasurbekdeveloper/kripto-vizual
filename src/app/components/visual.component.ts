@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { Visual } from '../core/models';
 
 /** Bitta vizual blokni chizuvchi komponent. Yangi Visual turi qo'shilsa — shu yerga @case qo'shing. */
@@ -111,11 +111,65 @@ import { Visual } from '../core/models';
           @if (v.title) { <div class="cap">{{ v.title }}</div> }
         </div>
       }
+      @case ('bars') {
+        @let mx = barMax(v.bars, v.ref?.value);
+        <figure class="bars">
+          @if (v.title) { <figcaption class="cap">{{ v.title }}</figcaption> }
+          <div class="bars-plot" role="img" [attr.aria-label]="v.title ?? 'Diagramma'">
+            @if (v.ref; as ref) {
+              <div class="bars-ref" [style.bottom.%]="(ref.value / mx) * 100"><span>{{ ref.label }}</span></div>
+            }
+            @for (b of v.bars; track $index) {
+              <div class="bar-col" [title]="b.label + ': ' + b.value + (v.unit ?? '')">
+                @if (v.bars.length <= 8 || b.hl) { <span class="bar-val">{{ b.value }}</span> }
+                <div class="bar-fill" [class.hl]="b.hl" [style.height.%]="(b.value / mx) * 100"></div>
+              </div>
+            }
+          </div>
+          <div class="bars-axis">
+            @for (b of v.bars; track $index) { <span>{{ b.label }}</span> }
+          </div>
+        </figure>
+      }
+      @case ('seq') {
+        <div class="seq" [style.--cols]="v.actors.length">
+          <div class="seq-head">
+            @for (a of v.actors; track $index) { <div class="seq-actor">{{ a }}</div> }
+          </div>
+          <div class="seq-body">
+            @for (c of v.actors; track $index; let i = $index) { <div class="seq-life" [style.grid-column]="i + 1" [style.grid-row]="'1 / ' + (v.rows.length + 1)"></div> }
+            @for (r of v.rows; track $index; let ri = $index) {
+              @if (r.type === 'msg') {
+                <div class="seq-msg" [class]="'seq-msg ' + (r.tone ?? '') + (r.to < r.from ? ' back' : '')"
+                  [style.grid-row]="ri + 1" [style.--span]="(r.from < r.to ? r.to - r.from : r.from - r.to) + 1"
+                  [style.grid-column]="(r.from < r.to ? r.from : r.to) + 1 + ' / ' + ((r.from < r.to ? r.to : r.from) + 2)">
+                  <span class="seq-label">{{ r.label }}</span>
+                  <span class="seq-line"></span>
+                  @if (r.sub) { <span class="seq-sub">{{ r.sub }}</span> }
+                </div>
+              } @else {
+                <div class="seq-note" [class]="'seq-note ' + (r.tone ?? '')" [style.grid-row]="ri + 1" [style.grid-column]="r.at + 1">{{ r.text }}</div>
+              }
+            }
+          </div>
+        </div>
+      }
+      @case ('code') {
+        <div class="code">
+          <div class="code-bar"><span>{{ v.lang }}</span><button type="button" class="chip" (click)="copy(v.text)">{{ copied() ? 'Nusxa olindi' : 'Nusxa olish' }}</button></div>
+          <pre><code>{{ v.text }}</code></pre>
+        </div>
+      }
     }
   `,
 })
 export class VisualComponent {
   visual = input.required<Visual>();
+  readonly copied = signal(false);
+  barMax = (bars: { value: number }[], ref?: number) => Math.max(1e-9, ref ?? 0, ...bars.map((b) => b.value)) * 1.12;
+  async copy(text: string): Promise<void> {
+    try { await navigator.clipboard.writeText(text); this.copied.set(true); setTimeout(() => this.copied.set(false), 1500); } catch { /* ruxsat yo'q */ }
+  }
   readonly W = 360;
   split = (s: string) => s.split('');
   /** probellarni hisobga olmagan holda bit indeksi */

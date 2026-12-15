@@ -7,28 +7,32 @@ import { ALGORITHMS, byTopic, TOPICS } from '../algorithms/registry';
   imports: [RouterLink],
   template: `
     <section class="hero">
-      <h1>Zamonaviy kriptografiya — interaktiv vizualizator</h1>
-      <p>Har bir algoritmni o‘z ma’lumotlaringiz bilan ishga tushiring va har bir qadamni — formula, jadval, matritsa va bitlar darajasida kuzating.
-        Natijalar rasmiy test vektorlari (FIPS-197, GOST R 34.12-2015, FIPS 180-4, DES) bilan tekshirilgan.</p>
-      <div class="stats"><div><b>{{ topicsWithAlgos }}</b><span>mavzu</span></div><div><b>{{ total }}</b><span>algoritm</span></div><div><b>←→</b><span>qadamma-qadam</span></div></div>
+      <h1>Kriptografiya algoritmlari, qadamma-qadam yechim bilan</h1>
+      <p>Algoritmni tanlang, o‘z qiymatlaringizni kiriting va hisoblashning har bir qadamini formula, jadval va bitlar darajasida kuzating.
+        Natijalar FIPS-197, GOST R 34.12-2015, FIPS 180-4 va NIST SP 800-22 dagi rasmiy test vektorlari bilan tekshirilgan.</p>
+      <span class="hero-eq">C = Mᵉ mod n</span>
+      <div class="stats"><span><b>{{ topicsWithAlgos }}</b>mavzu</span><span><b>{{ total }}</b>algoritm</span><span><b>←&nbsp;→</b>klaviatura bilan qadamlar</span></div>
     </section>
-    <div class="topic-grid">
+    <ol class="syllabus">
       @for (t of topics; track t.n) {
         @let list = algos(t.n);
-        <section class="card topic" [class.muted]="!list.length">
-          <div class="topic-head"><span class="badge">{{ t.n }}</span><h2>{{ t.title }}</h2></div>
-          @if (list.length) {
-            <ul>
-              @for (a of list; track a.id) {
-                <li><a [routerLink]="['/algo', a.id]"><b>{{ a.name }}</b><small>{{ a.short }}</small></a></li>
-              }
-            </ul>
-          } @else {
-            <p class="soon">Bu mavzu uchun algoritm hali qo‘shilmagan — <code>registry.ts</code> ga qo‘shing.</p>
-          }
-        </section>
+        <li>
+          <span class="n">{{ t.n }}</span>
+          <div>
+            <h2 [class.muted]="!list.length">{{ t.title }}</h2>
+            @if (list.length) {
+              <ul>
+                @for (a of list; track a.id) {
+                  <li><a [routerLink]="['/algo', a.id]">{{ a.name }}<small>{{ a.short }}</small></a></li>
+                }
+              </ul>
+            } @else {
+              <p class="soon">Bu mavzu bo‘yicha algoritm hali qo‘shilmagan.</p>
+            }
+          </div>
+        </li>
       }
-    </div>
+    </ol>
   `,
 })
 export class HomePage {

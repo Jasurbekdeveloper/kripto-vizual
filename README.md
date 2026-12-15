@@ -27,7 +27,8 @@ npm run test:vectors   # barcha algoritmlarni rasmiy test vektorlari bilan teksh
 | 6. Xesh | GOST R 34.11-94, Streebog (GOST R 34.11-2012, 256/512), SHA-256 qadamma-qadam, SHA-1/256/512 taqqoslash, Avalanche + Hamming, oddiy xesh |
 | 7–8. ERI | RSA imzo, ElGamal imzo, DSA, GOST R 34.10-94, GOST R 34.10-2012 |
 | 9–10. ECC | Nuqtalarni qo‘shish, 2P, n·P (Double-and-Add), ECDH, **ECDSA**, **GOST R 34.10-2018** (Streebog xesh bilan), **EC ElGamal** shifrlash, **nuqta ↔ belgi akslantirish jadvali** |
-| 11. Diffie–Hellman | DH kalit almashish |
+| 11. Diffie–Hellman | DH kalit almashish, **MTI/A0** protokoli (ketma-ketlik diagrammasi, MITM hujumi, PFS tahlili) |
+| 12. Kalitlar bardoshliligi | Bitlar statistikasi (gistogramma, avtokorrelyatsiya, seriyalar, 2 bitli bloklar), χ² / Z / runs testlari, entropiya va brute-force, NIST SP 800-22: Frequency, Runs, Serial, ApEn, DFT (+ Python dasturi) |
 
 Tekshirilgan test vektorlari: FIPS-197 (AES), GOST R 34.12-2015 (Kuznechik, Magma), GOST R 34.11-94 va 34.11-2012 (RFC 5831, RFC 6986), FIPS 180-4 (SHA), klassik DES vektori.
 
