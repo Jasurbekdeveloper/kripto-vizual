@@ -11,6 +11,7 @@ import { T9 } from './t9-ecc';
 import { T9CRYPTO } from './t9-ecc-crypto';
 import { TGOST } from './t-gost';
 import { TMTI } from './t11-mti';
+import { TNS } from './t11-ns';
 import { T12 } from './t12-keys';
 
 /**
@@ -38,7 +39,7 @@ export const TOPICS: Topic[] = [
  *   1) algorithms/ papkasida AlgorithmDef obyektini yozing (run() qadamlar ro'yxatini qaytaradi)
  *   2) shu massivga qo'shing — menyu, sahifa va vizualizatsiya avtomatik paydo bo'ladi.
  */
-export const ALGORITHMS: AlgorithmDef[] = [...T1, ...T2, ...TPUB, ...TDSA, ...T4, ...T4DES, ...T5, ...T6, ...T9, ...T9CRYPTO, ...TGOST, ...TMTI, ...T12];
+export const ALGORITHMS: AlgorithmDef[] = [...T1, ...T2, ...TPUB, ...TDSA, ...T4, ...T4DES, ...T5, ...T6, ...T9, ...T9CRYPTO, ...TGOST, ...TMTI, ...TNS, ...T12];
 
 export const byId = (id: string): AlgorithmDef | undefined => ALGORITHMS.find((a) => a.id === id);
 export const byTopic = (n: number): AlgorithmDef[] => ALGORITHMS.filter((a) => a.topic === n);

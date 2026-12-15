@@ -119,3 +119,9 @@ check('NIST frequency π', out('nist-tests',{src:'input',bits:PI100},'Frequency'
 check('NIST runs π', out('nist-tests',{src:'input',bits:PI100},'Runs'), '0.500798');
 check('NIST ApEn π (m=2)', out('nist-tests',{src:'input',bits:PI100},'ApEn'), '0.235301');
 check('NIST serial (m=3)', out('nist-tests',{src:'input',bits:'0011011101',m:'3',ma:'1'},'Serial p₁'), '0.808792');
+
+// ---- 11-mavzu: Needham–Schroeder ----
+check('NS oddiy', out('needham-schroeder',{},'Natija'), 'autentifikatsiya muvaffaqiyatli');
+check('NS Lowe', out('needham-schroeder',{scenario:'lowe'},'Natija'), 'hujum muvaffaqiyatli: Bob aldandi');
+check('NSL', out('needham-schroeder',{scenario:'nsl'},'Natija'), 'hujum aniqlandi va to‘xtatildi');
+check('NS simmetrik replay', out('needham-schroeder',{variant:'sym',scenario:'replay'},'Natija'), 'hujum muvaffaqiyatli: eski chipta qabul qilindi');
